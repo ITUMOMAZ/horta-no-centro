@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>Horta no Centro</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,300;0,700;1,300&amp;family=Kaushan+Script&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#fbf6e8;--fg:#183018;--card:#fff;--ac:#8bbd3f;--dk:#173019;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1f10;--fg:#fbf6e8;--card:#1a3320}}
+:root[data-theme=dark]{--bg:#0f1f10;--fg:#fbf6e8;--card:#1a3320}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,"Segoe UI",sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.skip{position:absolute;left:-99px}.skip:focus{left:8px;top:8px;z-index:30;background:#fff;color:#000;padding:.5rem}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:calc(.4rem + env(safe-area-inset-top,0px)) 1.2rem .4rem;background:rgba(23,48,25,.94);color:#fbf6e8}
+header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem}
+.logo{font:1.4rem 'Kaushan Script',cursive;margin-right:auto}.logo img{width:44px;height:44px;border-radius:50%;margin-right:.6rem}
+nav{display:flex;flex-wrap:wrap;align-items:center}
+nav a.on{color:var(--ac)}
+nav .cta{background:var(--ac);color:#183018;font-weight:700;border-radius:99px;padding:0 1.1rem;margin-left:.5rem}
+.hero{position:relative;min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;padding:7rem 1rem 3rem;color:#fbf6e8;overflow:hidden}
+.bg{position:absolute;inset:0;background:url('convert.webp') center/cover no-repeat}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(8,22,8,.6))}
+.hero>*:not(.bg){position:relative;z-index:1}
+.hero>.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#c8e68a;stroke-width:14;stroke-linecap:butt;stroke-linejoin:round}
+h1{margin:0;display:flex;flex-direction:column;align-items:center;line-height:1}
+h1 span{display:block}
+.a{font:300 clamp(2.6rem,9vw,5.5rem) 'Josefin Sans',sans-serif;letter-spacing:.04em}
+.b{font:italic 300 clamp(1.4rem,4vw,2.4rem) 'Josefin Sans',sans-serif}
+.c{font:clamp(4rem,17vw,9.5rem) 'Kaushan Script',cursive;line-height:1.05}
+.fx h1{width:min(88vw,42rem);aspect-ratio:var(--ar)}.fx h1 span{position:absolute;opacity:0}
+.box{max-width:30rem;margin:2rem 0 0;padding:1.2rem 1.5rem;background:rgba(15,30,15,.72);border-radius:6px}
+.box p{margin:0 0 1rem;font-size:1.2rem}
+.btns{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 1.3rem;border-radius:99px;border:2px solid var(--ac);text-decoration:none;font-weight:700;color:inherit}
+.btn.p{background:var(--ac);color:#183018}
+section{padding:5rem 1.2rem}
+.w{max-width:64rem;margin:auto}
+h2{font:700 clamp(1.8rem,4vw,2.6rem)/1.15 'Josefin Sans',sans-serif;margin:0 0 1rem}
+p{max-width:65ch}
+.two{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));align-items:center}
+.vid{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:linear-gradient(135deg,#2f6a2a,#173019);color:#fbf6e8;font:inherit;cursor:pointer;overflow:hidden;padding:0}
+.vid iframe{width:100%;height:100%;border:0}
+#beneficios{padding:0;background:var(--dk);color:#fbf6e8}
+.pin{padding:4rem 1.2rem}
+.intro{max-width:64rem;margin:0 auto 1rem}
+.t{background:#523c2d;border-radius:14px;padding:1.2rem 1.4rem;margin:1rem auto;max-width:34rem}
+.t h3{font:300 1.9rem/1.1 'Josefin Sans',sans-serif;margin:0 0 .4rem}.t p{margin:0}
+.vids{display:none;clip-path:inset(0% 0% 0% 0% round 0px)}
+.v{position:absolute;inset:0;background:var(--g)}
+.v:nth-child(1){--g:linear-gradient(135deg,#3f7a2b,#173019)}.v:nth-child(2){--g:linear-gradient(135deg,#8bbd3f,#2f6a2a)}.v:nth-child(3){--g:linear-gradient(135deg,#5a7d3a,#1f3d1f)}.v:nth-child(4){--g:linear-gradient(135deg,#c78a3a,#4a3a1a)}.v:nth-child(5){--g:linear-gradient(135deg,#2f6a5a,#173019)}.v:nth-child(6){--g:linear-gradient(135deg,#9a6a3a,#3a2a14)}
+.seq .pin{height:100vh;padding:0;position:relative;overflow:hidden}
+.seq .vids{display:block;position:absolute;inset:0}
+.seq .intro{position:absolute;z-index:2;left:6%;right:6%;bottom:12%;margin:0}
+.seq .intro h2{font-size:clamp(2.4rem,6vw,4.5rem)}
+.seq .t{position:absolute;z-index:2;left:3%;top:16%;bottom:16%;width:22vw;min-width:14rem;margin:0;padding:0;background:none;color:#173019;display:flex;flex-direction:column;justify-content:flex-start}
+.seq .t h3{font-size:clamp(1.8rem,3.2vw,3rem)}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin-top:1.5rem}
+.card{min-height:21rem;border-radius:14px;background:var(--g);display:flex;align-items:flex-end;padding:.8rem;color:#fff}
+.card div{background:rgba(12,34,14,.86);padding:1rem;border-radius:8px}
+.card h3{margin:0 0 .3rem;font:700 1.3rem 'Josefin Sans',sans-serif}.card p{margin:0 0 .5rem}
+.alt{background:var(--card)}
+.facts{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin:1.5rem 0 3rem}
+.facts p{margin:0;padding:1.1rem;border-left:4px solid var(--ac)}
+.view{overflow:hidden}.track{display:flex}
+.slide{flex:0 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;align-items:center}
+
+.slide a{display:grid;place-items:center;min-height:5rem;padding:.5rem;border:1px solid currentColor;border-radius:10px;text-align:center;text-decoration:none;font-weight:700}
+.slide a:hover{background:rgba(127,160,91,.12)}
+.marca-catraca{font-family:Arial,sans-serif;font-size:clamp(1.05rem,2vw,1.6rem);letter-spacing:-.06em;color:#262626}
+.marca-catraca span{color:#e85b35;margin-left:.22em}
+.marca-istoe{font-family:Georgia,serif;font-size:clamp(1.2rem,2.4vw,1.9rem);letter-spacing:-.07em;color:#202020}
+.marca-istoe span{font:700 .55rem Arial,sans-serif;letter-spacing:.08em;color:#b33b32;margin-top:.2rem}
+.marca-gov{gap:.12rem;color:#174b83;font-family:Arial,sans-serif}
+.gov-word{font-size:clamp(1.7rem,3vw,2.35rem);font-weight:800;letter-spacing:-.08em;color:#1351a5}
+.gov-word span{color:#267b45}
+.marca-gov small{font-size:.52rem;letter-spacing:.08em;color:#444}
+
+.dots{display:flex;justify-content:center}
+.dots button{width:44px;height:44px;border:0;background:none;color:inherit;position:relative;cursor:pointer}
+.dots button:after{content:"";position:absolute;inset:16px;border-radius:50%;background:currentColor;opacity:.3}
+.dots [aria-current=true]:after{opacity:1}
+@media(max-width:700px){.slide{grid-template-columns:1fr;gap:.55rem}.slide a{min-height:4.2rem}}
+footer{background:var(--dk);color:#fbf6e8;padding:3rem 1.2rem;font-size:.95rem}
+
+.slide .marca{display:grid;place-items:center;min-height:5rem;padding:.5rem;border:1px solid currentColor;border-radius:10px;text-align:center;font-weight:700;color:var(--fg);opacity:.9}
+.marca-zh{font-family:Georgia,serif;font-size:1.55rem;letter-spacing:-.06em}
+.marca-redeminas{font-family:Arial,sans-serif;font-size:1.05rem;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<a class="skip" href="#projeto">Pular para o conteúdo</a>
+<header>
+<a aria-label="Horta no Centro, início" class="logo" href="#"><img alt="" height="44" src="data:image/webp;base64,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" width="44"/>Horta no Centro</a>
+<nav aria-label="Principal"><a href="#projeto">Projeto</a><a href="#beneficios">Benefícios da horta</a><a href="#hortas">Hortas em POA</a><a href="#quem-somos">Quem somos</a><a href="plantas.html">Plantas</a><a class="cta" href="pressiona.html">Pressiona!</a></nav>
+</header>
+<main>
+<section class="hero"><div class="bg"></div><svg aria-hidden="true" class="lines"></svg>
+<h1><span class="a">HORTA</span><span class="b">no</span><span class="c">Centro</span></h1>
+<div class="box"><p>Juntos, construímos uma horta para a comunidade.</p>
+<div class="btns"><a class="btn p" href="#projeto">Conheça o projeto</a><a class="btn" href="pressiona.html">Indique um terreno</a></div></div>
+</section>
+<section id="projeto"><div class="w two">
+<div><h2>O projeto</h2>
+<p>A Horta no Centro nasceu de um grupo de vizinhos que quer produzir alimentos livres de agrotóxicos no coração de Porto Alegre. A Associação das Hortas Coletivas do Centro Histórico (AHCCH) articula moradores e frequentadores da região para criar espaços de agricultura coletiva em ambiente urbano.</p>
+<p>A horta será feita em parceria com a Escola Municipal Porto Alegre (EPA) e funciona de forma voluntária, com mutirões abertos a quem quiser participar.</p>
+<p><a class="btn p" href="#">Baixar o projeto (PDF)</a></p></div>
+<video class="vid" controls playsinline poster="capa-do-video.jpg">
+  <source src="videoplayback.mp4" type="video/mp4">
+</video></div></section>
+<section id="beneficios"><div class="pin">
+<div class="vids"><div class="v"></div><div class="v"></div><div class="v"></div><div class="v"></div><div class="v"></div><div class="v"></div></div>
+<div class="intro"><h2>Benefícios da horta comunitária</h2><p>Seis razões para plantar no Centro.</p></div>
+<div class="ts">
+<div class="t"><h3>Fortalece laços</h3><p>Aproxima a comunidade do Centro Histórico.</p></div>
+<div class="t"><h3>Cerca de 800 pessoas</h3><p>Estudantes, vizinhos e demais interessados envolvidos.</p></div>
+<div class="t"><h3>Saúde e educação ambiental</h3><p>Alimento sem veneno e aprendizado na prática.</p></div>
+<div class="t"><h3>Espaço de atividades</h3><p>Oficinas e mutirões de trabalho.</p></div>
+<div class="t"><h3>Custo zero para a prefeitura</h3><p>O trabalho é gerenciado pela comunidade.</p></div>
+<div class="t"><h3>Segurança alimentar</h3><p>Comida de verdade, perto de quem vive e trabalha no bairro.</p></div>
+</div></div></section>
+<div id="hortas">
+<section><div class="w"><h2>Hortas em Porto Alegre</h2>
+<p>Existem várias hortas comunitárias na cidade: espaços onde a população planta, colhe, composta e convive em mutirão. Conheça algumas e participe.</p>
+<div class="cards">
+<div class="card" style="--g:linear-gradient(160deg,#4f8a2f,#173019)"><div><h3>Horta da Lomba do Pinheiro</h3><p>Voltada para a comunidade da Lomba, é uma das iniciativas desse tipo mais antigas da cidade.</p><a href="https://www.openstreetmap.org/search?query=Lomba%20do%20Pinheiro%20Porto%20Alegre">Ver no mapa</a></div></div>
+<div class="card" style="--g:linear-gradient(160deg,#8a6a3a,#2a2010)"><div><h3>Espaço Floresta</h3><p>Travessa Carmem, 111, Floresta. Horta em implementação, em espaço cedido pelo DMLU.</p><a href="https://www.openstreetmap.org/search?query=Travessa%20Carmem%20111%20Porto%20Alegre">Como chegar</a></div></div>
+<div class="card" style="--g:linear-gradient(160deg,#5a7d3a,#12260f)"><div><h3>Horta do Arado Velho</h3><p>Endereço e descrição a confirmar.</p></div></div>
+</div></div></section>
+<section class="alt" id="saiba-mais"><div class="w"><h2>Tu sabias?</h2>
+<div class="facts">
+<p>O Brasil lidera o consumo mundial de agrotóxicos. No Rio Grande do Sul, o consumo passava de 8,3 litros por pessoa ao ano, contra 5 litros na média nacional (dado de 2011, a atualizar).</p>
+<p>Hortas comunitárias permitem cultivar, a custo baixíssimo, o próprio alimento livre de agrotóxico.</p>
+<p>A escola parceira, a EPA, atende jovens e adultos em situação de rua e de vulnerabilidade social extrema.</p>
+</div>
+<h2>Na mídia</h2>
+<div class="view"><div class="track"><div class="slide"><div aria-label="ZH" class="marca marca-zh" role="img">ZH</div><a aria-label="Catraca Livre: Guia da horta urbana" class="marca-catraca" href="https://catracalivre.com.br/cidadania/guia-da-horta-urbana-como-comecar-hoje-a-plantar-dentro-ou-fora-de-casa/" rel="noopener noreferrer" target="_blank">Catraca <span>Livre</span></a><a aria-label="IstoÉ: assistir ao vídeo no YouTube" class="marca-istoe" href="https://www.youtube.com/watch?v=H-7Gxyf8Psk" rel="noopener noreferrer" target="_blank">ISTOÉ <span>ASSISTA NO YOUTUBE</span></a></div><div class="slide"><div aria-label="Rede Minas" class="marca marca-redeminas" role="img">Rede Minas</div><a aria-label="Governo Federal: Programa Nacional de Agricultura Urbana e Periurbana" class="marca-gov" href="https://www.gov.br/mds/pt-br/acoes-e-programas/acesso-a-alimentos-e-a-agua/programa-nacional-de-agricultura-urbana-e-periurbana" rel="noopener noreferrer" target="_blank"><span class="gov-word">gov <span>.br</span></span><small>GOVERNO FEDERAL</small></a></div></div></div>
+<div class="dots"><button aria-current="true" aria-label="Logos 1 a 3" type="button"></button><button aria-current="false" aria-label="Logos 4 a 5" type="button"></button></div>
+</div></section>
+</div>
+<section id="quem-somos"><div class="w two">
+<div><h2>Quem somos</h2><p>A Associação das Hortas Coletivas do Centro Histórico (AHCCH) reúne moradores e frequentadores da região central para desenvolver hortas em espaços vazios. O trabalho é voluntário, e quem participa colhe produtos orgânicos e bons momentos com a comunidade.</p></div>
+<p>A Rede Minha Porto Alegre é formada por porto-alegrenses que acreditam no poder da participação para construir uma cidade melhor, a começar por iniciativas locais como as hortas comunitárias.</p>
+</div></section>
+</main>
+<footer><div class="w"><p>Contato: <a href="mailto:contato@minhaportoalegre.org.br">contato@minhaportoalegre.org.br</a></p><p>Créditos das fotos: a definir.</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const mm=gsap.matchMedia();
+const T={w:457.4,h:282.4,g:[["M116.2 8.5V65.3H112.2V38.6H78V65.3H74.1V8.5H78V34.9H112.2V8.5Z",["M116.2 8.5V65.3H112.2V38.6H78V65.3H74.1V8.5H78V34.9H112.2V8.5Z"]],["M133.8 36.9Q133.8 31 136.1 25.7Q138.3 20.5 142.3 16.4Q146.3 12.4 151.6 10.1Q156.8 7.8 162.8 7.8Q168.8 7.8 174.1 10.1Q179.3 12.4 183.3 16.4Q187.4 20.5 189.6 25.7Q191.9 31 191.9 36.9Q191.9 42.9 189.6 48.2Q187.4 53.4 183.4 57.4Q179.4 61.4 174.1 63.7Q168.8 65.9 162.8 65.9Q156.8 65.9 151.6 63.8Q146.3 61.6 142.3 57.7Q138.3 53.8 136.1 48.5Q133.8 43.2 133.8 36.9ZM137.8 37Q137.8 42.2 139.8 46.8Q141.7 51.4 145.1 54.8Q148.6 58.2 153.1 60.2Q157.6 62.2 162.7 62.2Q168 62.2 172.6 60.2Q177.1 58.2 180.5 54.8Q184 51.3 185.9 46.8Q187.9 42.2 187.9 37Q187.9 31.8 186 27.2Q184 22.6 180.6 19.1Q177.1 15.6 172.5 13.6Q168 11.6 162.8 11.6Q157.5 11.6 152.9 13.6Q148.4 15.7 145 19.2Q141.6 22.7 139.7 27.3Q137.8 31.9 137.8 37Z",["M133.8 36.9Q133.8 31 136.1 25.7Q138.3 20.5 142.3 16.4Q146.3 12.4 151.6 10.1Q156.8 7.8 162.8 7.8Q168.8 7.8 174.1 10.1Q179.3 12.4 183.3 16.4Q187.4 20.5 189.6 25.7Q191.9 31 191.9 36.9Q191.9 42.9 189.6 48.2Q187.4 53.4 183.4 57.4Q179.4 61.4 174.1 63.7Q168.8 65.9 162.8 65.9Q156.8 65.9 151.6 63.8Q146.3 61.6 142.3 57.7Q138.3 53.8 136.1 48.5Q133.8 43.2 133.8 36.9Z","M137.8 37Q137.8 42.2 139.8 46.8Q141.7 51.4 145.1 54.8Q148.6 58.2 153.1 60.2Q157.6 62.2 162.7 62.2Q168 62.2 172.6 60.2Q177.1 58.2 180.5 54.8Q184 51.3 185.9 46.8Q187.9 42.2 187.9 37Q187.9 31.8 186 27.2Q184 22.6 180.6 19.1Q177.1 15.6 172.5 13.6Q168 11.6 162.8 11.6Q157.5 11.6 152.9 13.6Q148.4 15.7 145 19.2Q141.6 22.7 139.7 27.3Q137.8 31.9 137.8 37Z"]],["M222.6 8.5Q225.8 8.5 228.9 9.4Q232.1 10.3 234.7 12.3Q237.3 14.2 238.9 17.3Q240.5 20.3 240.5 24.6Q240.5 27.8 239.5 30.8Q238.6 33.8 236.4 36.2Q234.2 38.6 230.8 40Q227.4 41.4 222.3 41.4H213.5V65.3H209.6V8.5ZM222.1 37.7Q226.3 37.7 229.1 36.5Q231.9 35.3 233.5 33.4Q235.1 31.4 235.8 29.2Q236.5 26.9 236.5 24.7Q236.5 22.2 235.6 19.9Q234.6 17.7 232.9 16Q231.1 14.2 228.6 13.2Q226.2 12.2 223.1 12.2H213.5V37.7ZM230.2 39.4 246 65.3H241.4L225.6 39.5Z",["M222.6 8.5Q225.8 8.5 228.9 9.4Q232.1 10.3 234.7 12.3Q237.3 14.2 238.9 17.3Q240.5 20.3 240.5 24.6Q240.5 27.8 239.5 30.8Q238.6 33.8 236.4 36.2Q234.2 38.6 230.8 40Q227.4 41.4 222.3 41.4H213.5V65.3H209.6V8.5Z","M222.1 37.7Q226.3 37.7 229.1 36.5Q231.9 35.3 233.5 33.4Q235.1 31.4 235.8 29.2Q236.5 26.9 236.5 24.7Q236.5 22.2 235.6 19.9Q234.6 17.7 232.9 16Q231.1 14.2 228.6 13.2Q226.2 12.2 223.1 12.2H213.5V37.7Z","M230.2 39.4 246 65.3H241.4L225.6 39.5Z"]],["M258.9 8.5H296.1V12.2H279.4V65.3H275.4V12.2H258.9Z",["M258.9 8.5H296.1V12.2H279.4V65.3H275.4V12.2H258.9Z"]],["M307.8 65.3 331.8 6H332.2L356.2 65.3H351.8L330.9 12.2L333.6 10.7L311.8 65.3ZM319.4 42.8H344.6L345.8 46.5H318.5Z",["M307.8 65.3 331.8 6H332.2L356.2 65.3H351.8L330.9 12.2L333.6 10.7L311.8 65.3Z","M319.4 42.8H344.6L345.8 46.5H318.5Z"]],["M196 111.3 195.8 115.9 195.4 115.4Q196.6 113.4 198.7 112.1Q200.9 110.8 203.6 110.8Q206.4 110.8 207.8 112.3Q209.2 113.7 208.9 116.2L207.3 129.3H205.1L206.6 116.7Q206.9 115 205.8 113.8Q204.8 112.7 202.8 112.7Q200.9 112.7 199.3 113.6Q197.6 114.5 196.6 116.1Q195.5 117.6 195.3 119.7L194.1 129.3H191.9L194.1 111.3Z",["M196 111.3 195.8 115.9 195.4 115.4Q196.6 113.4 198.7 112.1Q200.9 110.8 203.6 110.8Q206.4 110.8 207.8 112.3Q209.2 113.7 208.9 116.2L207.3 129.3H205.1L206.6 116.7Q206.9 115 205.8 113.8Q204.8 112.7 202.8 112.7Q200.9 112.7 199.3 113.6Q197.6 114.5 196.6 116.1Q195.5 117.6 195.3 119.7L194.1 129.3H191.9L194.1 111.3Z"]],["M223.9 129.6Q222.1 129.6 220.4 129Q218.8 128.4 217.5 127.3Q216.3 126.1 215.5 124.5Q214.8 122.9 214.8 120.9Q214.8 119.1 215.4 117.3Q216 115.6 217.2 114.1Q218.4 112.6 220.3 111.7Q222.2 110.8 224.9 110.8Q227.4 110.8 229.5 111.9Q231.5 113 232.8 115Q234 116.9 234 119.5Q234 120.8 233.6 122.2Q233.3 123.7 232.5 125Q231.8 126.3 230.6 127.3Q229.4 128.4 227.7 129Q226 129.6 223.9 129.6ZM224 127.8Q226.7 127.8 228.4 126.6Q230.1 125.3 231 123.4Q231.8 121.6 231.8 119.7Q231.8 118.1 231.2 116.8Q230.7 115.5 229.7 114.6Q228.7 113.6 227.5 113.1Q226.2 112.6 224.8 112.6Q222.1 112.6 220.4 113.8Q218.6 115.1 217.8 117Q217 118.8 217 120.8Q217 122.8 217.9 124.4Q218.9 126 220.5 126.9Q222.1 127.8 224 127.8Z",["M223.9 129.6Q222.1 129.6 220.4 129Q218.8 128.4 217.5 127.3Q216.3 126.1 215.5 124.5Q214.8 122.9 214.8 120.9Q214.8 119.1 215.4 117.3Q216 115.6 217.2 114.1Q218.4 112.6 220.3 111.7Q222.2 110.8 224.9 110.8Q227.4 110.8 229.5 111.9Q231.5 113 232.8 115Q234 116.9 234 119.5Q234 120.8 233.6 122.2Q233.3 123.7 232.5 125Q231.8 126.3 230.6 127.3Q229.4 128.4 227.7 129Q226 129.6 223.9 129.6Z","M224 127.8Q226.7 127.8 228.4 126.6Q230.1 125.3 231 123.4Q231.8 121.6 231.8 119.7Q231.8 118.1 231.2 116.8Q230.7 115.5 229.7 114.6Q228.7 113.6 227.5 113.1Q226.2 112.6 224.8 112.6Q222.1 112.6 220.4 113.8Q218.6 115.1 217.8 117Q217 118.8 217 120.8Q217 122.8 217.9 124.4Q218.9 126 220.5 126.9Q222.1 127.8 224 127.8Z"]],["M6 230.4Q6 218.6 8.8 207.3Q11.5 195.9 16.6 185.7Q21.6 175.6 28.6 167.1Q35.6 158.6 43.9 152.4Q52.2 146.2 61.6 142.7Q71 139.3 80.9 139.3Q92.5 139.3 99 144.2Q105.5 149 105.5 157.8Q105.5 161.1 104.5 164.7Q103.6 168.2 101.8 171.6Q100.1 175.1 97.7 178.3Q95.4 181.5 92.5 183.8Q88.2 183.1 85 179.9Q81.8 176.6 80.9 172.2Q86.8 167.4 90.3 162.1Q93.7 156.8 93.7 152.4Q93.7 145 84.5 145Q80.6 145 76.5 146.6Q72.4 148.2 68.2 151.1Q64 153.9 60 157.9Q56.1 162 52.7 166.8Q29.4 200.4 29.4 235.6Q29.4 248 33.2 255.6Q37.1 263.1 43.5 264.5Q50.7 262.8 61.8 255.2Q72.9 247.7 86 235.6Q87.6 237.2 88 239.1Q83.1 245.5 77.9 251.4Q72.7 257.2 67.6 262.1Q62.4 267 57.5 270.7Q52.5 274.4 48.3 276.4Q27.5 276 16.8 264.5Q6 252.9 6 230.4Z",["M6 230.4Q6 218.6 8.8 207.3Q11.5 195.9 16.6 185.7Q21.6 175.6 28.6 167.1Q35.6 158.6 43.9 152.4Q52.2 146.2 61.6 142.7Q71 139.3 80.9 139.3Q92.5 139.3 99 144.2Q105.5 149 105.5 157.8Q105.5 161.1 104.5 164.7Q103.6 168.2 101.8 171.6Q100.1 175.1 97.7 178.3Q95.4 181.5 92.5 183.8Q88.2 183.1 85 179.9Q81.8 176.6 80.9 172.2Q86.8 167.4 90.3 162.1Q93.7 156.8 93.7 152.4Q93.7 145 84.5 145Q80.6 145 76.5 146.6Q72.4 148.2 68.2 151.1Q64 153.9 60 157.9Q56.1 162 52.7 166.8Q29.4 200.4 29.4 235.6Q29.4 248 33.2 255.6Q37.1 263.1 43.5 264.5Q50.7 262.8 61.8 255.2Q72.9 247.7 86 235.6Q87.6 237.2 88 239.1Q83.1 245.5 77.9 251.4Q72.7 257.2 67.6 262.1Q62.4 267 57.5 270.7Q52.5 274.4 48.3 276.4Q27.5 276 16.8 264.5Q6 252.9 6 230.4Z"]],["M160.1 193.7Q159.4 204.1 156.4 211.6Q153.3 219.1 147.7 224.7Q142.1 230.4 134 234.9Q126 239.4 115.2 243.6Q115.2 244.6 115.1 245.7Q115 246.8 115 248Q115 250.2 115.4 252.5Q115.7 254.9 116.5 256.9Q117.4 258.9 118.9 260.2Q120.4 261.4 122.8 261.4Q127.3 261.4 131.7 259.4Q136 257.4 140 254.5Q143.9 251.5 147.4 248.1Q150.8 244.6 153.5 241.8Q155.2 243.3 156.4 244.6Q148.8 254.7 139.8 261.3Q130.8 268 122.8 269.8Q111.2 268.5 104.7 261.3Q98.2 254.2 98.2 244.1Q98.2 237.2 100.2 230.1Q102.1 223 105.5 216.3Q109 209.7 113.6 203.8Q118.2 197.9 123.5 193.6Q128.8 189.2 134.4 186.7Q140.1 184.2 145.6 184.2Q153.3 185.2 160.1 193.7ZM148.5 199.3Q143.9 199.9 139.1 203Q134.2 206 129.9 211Q125.6 216.1 122.1 222.8Q118.6 229.5 116.5 237.2Q130 230.5 138.9 220.7Q147.8 210.9 148.5 199.3Z",["M160.1 193.7Q159.4 204.1 156.4 211.6Q153.3 219.1 147.7 224.7Q142.1 230.4 134 234.9Q126 239.4 115.2 243.6Q115.2 244.6 115.1 245.7Q115 246.8 115 248Q115 250.2 115.4 252.5Q115.7 254.9 116.5 256.9Q117.4 258.9 118.9 260.2Q120.4 261.4 122.8 261.4Q127.3 261.4 131.7 259.4Q136 257.4 140 254.5Q143.9 251.5 147.4 248.1Q150.8 244.6 153.5 241.8Q155.2 243.3 156.4 244.6Q148.8 254.7 139.8 261.3Q130.8 268 122.8 269.8Q111.2 268.5 104.7 261.3Q98.2 254.2 98.2 244.1Q98.2 237.2 100.2 230.1Q102.1 223 105.5 216.3Q109 209.7 113.6 203.8Q118.2 197.9 123.5 193.6Q128.8 189.2 134.4 186.7Q140.1 184.2 145.6 184.2Q153.3 185.2 160.1 193.7Z","M148.5 199.3Q143.9 199.9 139.1 203Q134.2 206 129.9 211Q125.6 216.1 122.1 222.8Q118.6 229.5 116.5 237.2Q130 230.5 138.9 220.7Q147.8 210.9 148.5 199.3Z"]],["M195 181.8Q199.4 183.1 203.2 187.8Q207.1 192.4 208.9 197.9Q207.1 202.5 203.2 208.8Q199.4 215.2 195.5 221.9Q191.6 228.5 188.5 234.5Q185.4 240.4 184.9 244.3Q187.6 241.4 190.9 237.7Q194.2 233.9 197.3 230.1Q200.4 226.3 203.1 223.2Q205.8 220.1 207.3 218.6Q210.5 215.2 214.8 210.8Q219.2 206.3 224 202.4Q228.8 198.4 233.6 195.7Q238.5 192.9 242.5 192.9Q246.9 192.9 249.9 195.8Q252.8 198.8 254.5 202Q254.5 202.3 253.2 202.9Q252 203.5 249.6 206.2Q247.2 209.2 244.3 214.5Q241.4 219.8 238.6 225.9Q235.8 232 234 238.4Q232.1 244.8 232.1 250Q232.1 254.2 233.2 255.4Q234.3 256.6 236.3 256.6Q238.2 256.6 240.2 255.7Q242.2 254.9 243.4 254.9Q244.1 255.2 244.5 256.3Q244.9 257.4 244.9 258.2Q243.6 259.4 241.7 260.6Q239.9 261.8 237.8 262.8Q235.8 263.8 233.9 264.5Q232 265.1 230.4 265.1Q225.6 265.1 222.5 263.7Q219.4 262.3 217.6 259.9Q215.8 257.6 215.2 254.3Q214.5 251 214.5 247.3Q214.5 245.3 214.8 242.8Q215.2 240.3 216.2 236.8Q217.2 233.4 219 228.6Q220.9 223.8 223.7 217.1Q223.4 217.1 219.2 219.4Q215 221.8 210.1 226.7Q202.2 234.2 195.9 241.6Q189.6 249 183.1 258.1Q179.4 263.3 176.6 266.9Q173.8 270.5 171.8 271.7Q168.3 269.7 166.6 266.1Q164.9 262.4 164.1 258.6Q164.1 255.4 165 250.5Q165.9 245.6 167.5 239.7Q169.1 233.7 171.5 227.2Q173.8 220.6 176.7 214.1Q183.1 199.3 188.4 190.9Q193.7 182.5 195 181.8Z",["M195 181.8Q199.4 183.1 203.2 187.8Q207.1 192.4 208.9 197.9Q207.1 202.5 203.2 208.8Q199.4 215.2 195.5 221.9Q191.6 228.5 188.5 234.5Q185.4 240.4 184.9 244.3Q187.6 241.4 190.9 237.7Q194.2 233.9 197.3 230.1Q200.4 226.3 203.1 223.2Q205.8 220.1 207.3 218.6Q210.5 215.2 214.8 210.8Q219.2 206.3 224 202.4Q228.8 198.4 233.6 195.7Q238.5 192.9 242.5 192.9Q246.9 192.9 249.9 195.8Q252.8 198.8 254.5 202Q254.5 202.3 253.2 202.9Q252 203.5 249.6 206.2Q247.2 209.2 244.3 214.5Q241.4 219.8 238.6 225.9Q235.8 232 234 238.4Q232.1 244.8 232.1 250Q232.1 254.2 233.2 255.4Q234.3 256.6 236.3 256.6Q238.2 256.6 240.2 255.7Q242.2 254.9 243.4 254.9Q244.1 255.2 244.5 256.3Q244.9 257.4 244.9 258.2Q243.6 259.4 241.7 260.6Q239.9 261.8 237.8 262.8Q235.8 263.8 233.9 264.5Q232 265.1 230.4 265.1Q225.6 265.1 222.5 263.7Q219.4 262.3 217.6 259.9Q215.8 257.6 215.2 254.3Q214.5 251 214.5 247.3Q214.5 245.3 214.8 242.8Q215.2 240.3 216.2 236.8Q217.2 233.4 219 228.6Q220.9 223.8 223.7 217.1Q223.4 217.1 219.2 219.4Q215 221.8 210.1 226.7Q202.2 234.2 195.9 241.6Q189.6 249 183.1 258.1Q179.4 263.3 176.6 266.9Q173.8 270.5 171.8 271.7Q168.3 269.7 166.6 266.1Q164.9 262.4 164.1 258.6Q164.1 255.4 165 250.5Q165.9 245.6 167.5 239.7Q169.1 233.7 171.5 227.2Q173.8 220.6 176.7 214.1Q183.1 199.3 188.4 190.9Q193.7 182.5 195 181.8Z"]],["M268.4 198.9Q267.6 197.9 266.9 194.7Q266.2 191.4 266.2 189Q270.6 189.4 274.6 189.6Q278.7 189.9 282 190Q284.5 185 287.5 180Q290.4 175.1 293.2 171Q296 166.8 298.4 164Q300.8 161.1 302.2 160.3Q303.9 160.3 306.5 160.9Q309.1 161.5 311.8 162.4Q314.4 163.3 316.6 164.3Q318.8 165.3 319.7 166.3Q314.6 172.7 311 178.2Q307.4 183.6 303.2 190.7Q306.6 190.7 310 190.5Q313.4 190.4 317 190Q317.8 190.9 318.3 192.1Q318.8 193.4 318.8 194.7Q310.6 197.8 298.8 198.1Q294.6 206.2 291.3 214.1Q288.1 222.1 285.8 229.5Q283.5 236.9 282.3 243.5Q281 250 281 255.2Q281 262.6 286.6 263.4Q291.6 262.8 296.1 260.9Q300.7 259.1 304.2 256.2Q305.2 257.7 305.4 258.7Q304.4 260.3 301.9 262.3Q299.5 264.3 296.6 266.2Q293.8 268.2 291.1 269.5Q288.4 270.8 287.1 271Q282.9 270.8 278.7 269.2Q274.5 267.5 271 265Q267.6 262.4 265.4 259.3Q263.2 256.2 263.2 253.2Q263.2 249.2 264.3 243Q265.4 236.9 267.4 229.7Q269.4 222.5 272.1 214.6Q274.8 206.7 278 198.9Z",["M268.4 198.9Q267.6 197.9 266.9 194.7Q266.2 191.4 266.2 189Q270.6 189.4 274.6 189.6Q278.7 189.9 282 190Q284.5 185 287.5 180Q290.4 175.1 293.2 171Q296 166.8 298.4 164Q300.8 161.1 302.2 160.3Q303.9 160.3 306.5 160.9Q309.1 161.5 311.8 162.4Q314.4 163.3 316.6 164.3Q318.8 165.3 319.7 166.3Q314.6 172.7 311 178.2Q307.4 183.6 303.2 190.7Q306.6 190.7 310 190.5Q313.4 190.4 317 190Q317.8 190.9 318.3 192.1Q318.8 193.4 318.8 194.7Q310.6 197.8 298.8 198.1Q294.6 206.2 291.3 214.1Q288.1 222.1 285.8 229.5Q283.5 236.9 282.3 243.5Q281 250 281 255.2Q281 262.6 286.6 263.4Q291.6 262.8 296.1 260.9Q300.7 259.1 304.2 256.2Q305.2 257.7 305.4 258.7Q304.4 260.3 301.9 262.3Q299.5 264.3 296.6 266.2Q293.8 268.2 291.1 269.5Q288.4 270.8 287.1 271Q282.9 270.8 278.7 269.2Q274.5 267.5 271 265Q267.6 262.4 265.4 259.3Q263.2 256.2 263.2 253.2Q263.2 249.2 264.3 243Q265.4 236.9 267.4 229.7Q269.4 222.5 272.1 214.6Q274.8 206.7 278 198.9Z"]],["M313.6 259.9Q314.4 255 316.5 247.1Q318.6 239.1 321.5 230.1Q324.4 221.1 327.6 212Q330.7 203 333.8 195.7Q336 190.5 337.6 187.6Q339.3 184.7 341.3 182.6Q343.7 183 346.2 183.8Q348.7 184.7 351.1 185.8Q353.4 187 355.3 188.3Q357.1 189.5 358.1 190.7Q353.6 196.1 350.1 203Q346.7 209.9 343.2 220.6Q352.2 212.5 359.2 205.2Q366.2 197.8 372.2 188.7Q373.2 187.8 375.8 187.8Q378.1 187.8 380.3 188.6Q382.5 189.4 383.3 190.7Q380.3 198.8 380.3 206.7Q380.3 214.1 382.5 217.8Q382.3 218.8 380.2 221.6Q378.1 224.5 375.6 227Q371.1 224.6 367.5 220.5Q364 216.4 362.3 211.5Q354.4 217.1 348.9 222.4Q343.3 227.7 339.4 234.1Q335.4 240.6 332.7 249Q329.9 257.4 327.4 269Q325.9 268.8 323.8 267.9Q321.7 267 319.6 265.6Q317.5 264.3 315.8 262.8Q314.1 261.3 313.6 259.9Z",["M313.6 259.9Q314.4 255 316.5 247.1Q318.6 239.1 321.5 230.1Q324.4 221.1 327.6 212Q330.7 203 333.8 195.7Q336 190.5 337.6 187.6Q339.3 184.7 341.3 182.6Q343.7 183 346.2 183.8Q348.7 184.7 351.1 185.8Q353.4 187 355.3 188.3Q357.1 189.5 358.1 190.7Q353.6 196.1 350.1 203Q346.7 209.9 343.2 220.6Q352.2 212.5 359.2 205.2Q366.2 197.8 372.2 188.7Q373.2 187.8 375.8 187.8Q378.1 187.8 380.3 188.6Q382.5 189.4 383.3 190.7Q380.3 198.8 380.3 206.7Q380.3 214.1 382.5 217.8Q382.3 218.8 380.2 221.6Q378.1 224.5 375.6 227Q371.1 224.6 367.5 220.5Q364 216.4 362.3 211.5Q354.4 217.1 348.9 222.4Q343.3 227.7 339.4 234.1Q335.4 240.6 332.7 249Q329.9 257.4 327.4 269Q325.9 268.8 323.8 267.9Q321.7 267 319.6 265.6Q317.5 264.3 315.8 262.8Q314.1 261.3 313.6 259.9Z"]],["M405.2 269.2Q395.6 268.2 389.9 260.8Q384.2 253.4 384.2 241.9Q384.2 235.2 386.2 228Q388.2 220.8 391.9 214Q395.6 207.2 400.6 201.1Q405.7 195.1 411.6 190.7Q420.8 183.8 428.9 183.8Q434.2 186.7 439.4 195.7Q440.3 195.7 441 195.7Q441.6 195.6 442.5 195.6Q451.4 195.6 451.4 211.4Q451.4 222 447.9 231.4Q444.5 240.9 438.3 248.7Q432.2 256.4 423.7 261.7Q415.2 267 405.2 269.2ZM413.7 216.2Q410.9 220.1 408.4 224.6Q405.8 229.2 404 233.8Q402.1 238.4 401.1 242.7Q400.1 247 400.1 250.3Q400.1 254.4 401.5 258.1Q402.8 261.8 404.5 262.3Q412.1 260.6 418.4 256Q424.7 251.4 429.3 244.5Q433.9 237.6 436.5 228.8Q439.1 220.1 439.1 210.2Q439.1 205.8 438.6 203.3Q438.1 200.8 436.9 198.9Q429.5 201.1 423.7 206Q417.9 210.9 413.7 216.2Z",["M405.2 269.2Q395.6 268.2 389.9 260.8Q384.2 253.4 384.2 241.9Q384.2 235.2 386.2 228Q388.2 220.8 391.9 214Q395.6 207.2 400.6 201.1Q405.7 195.1 411.6 190.7Q420.8 183.8 428.9 183.8Q434.2 186.7 439.4 195.7Q440.3 195.7 441 195.7Q441.6 195.6 442.5 195.6Q451.4 195.6 451.4 211.4Q451.4 222 447.9 231.4Q444.5 240.9 438.3 248.7Q432.2 256.4 423.7 261.7Q415.2 267 405.2 269.2Z","M413.7 216.2Q410.9 220.1 408.4 224.6Q405.8 229.2 404 233.8Q402.1 238.4 401.1 242.7Q400.1 247 400.1 250.3Q400.1 254.4 401.5 258.1Q402.8 261.8 404.5 262.3Q412.1 260.6 418.4 256Q424.7 251.4 429.3 244.5Q433.9 237.6 436.5 228.8Q439.1 220.1 439.1 210.2Q439.1 205.8 438.6 203.3Q438.1 200.8 436.9 198.9Q429.5 201.1 423.7 206Q417.9 210.9 413.7 216.2Z"]]]};
+mm.add("(prefers-reduced-motion: no-preference)",()=>{
+ const hero=document.querySelector('.hero'),svg=hero.querySelector('.lines'),h1=hero.querySelector('h1'),NS='http://www.w3.org/2000/svg',N=100,P=6,C=['#c8e68a','#8bbd3f','#fbf6e8'];
+ hero.style.setProperty('--ar',T.w+'/'+T.h);hero.classList.add('fx');svg.innerHTML='';
+ const geo=()=>{const hr=hero.getBoundingClientRect(),r=h1.getBoundingClientRect();return{W:hero.clientWidth,HH:hero.clientHeight,V:Math.min(hero.clientHeight,innerHeight),ox:r.left-hr.left,oy:r.top-hr.top,s:r.width/T.w,cx:r.left-hr.left+r.width/2,cy:r.top-hr.top+r.height/2}};
+ let g=geo();svg.setAttribute('viewBox','0 0 '+g.W+' '+g.HH);
+ const mk=a=>{const e=document.createElementNS(NS,'path');for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+ const tf=()=>'translate('+g.ox+' '+g.oy+') scale('+g.s+')';
+ const gl=T.g.map(x=>mk({d:x[0],fill:'#fbf6e8',stroke:'none','fill-opacity':0,transform:tf()}));
+ const cs=T.g.flatMap(x=>x[1]);
+ const smp=(p,a,b)=>{const L=p.getTotalLength();return Array.from({length:N+1},(_,i)=>{const q=p.getPointAtLength(L*(a+(b-a)*i/N));return[q.x,q.y]})};
+ const tg=cs.map(d=>{const p=mk({d}),a=smp(p,0,1).map(q=>[g.ox+q[0]*g.s,g.oy+q[1]*g.s]);p.remove();return a});
+ const f=(a,b,m)=>'M'+a.map((p,i)=>(p[0]+(b[i][0]-p[0])*m).toFixed(1)+','+(p[1]+(b[i][1]-p[1])*m).toFixed(1)).join('L')+(m>=1?'Z':'');
+ const par=cs.map((_,k)=>Math.floor(k*P/cs.length)),cp=cs.map((_,k)=>mk({stroke:C[par[k]%3]})),o={t:0};
+ const base=[[[-.12,.2],[.5,.8],[.15,.35],[.8,.7],[.3,.4]],[[-.12,.6],[.4,.15],[.75,.8],[.2,.65],[.65,.3]],[[-.12,.85],[.3,.3],[.85,.2],[.25,.8],[.7,.55]]];
+ const wp=Array.from({length:P},(_,i)=>base[i%3].map(([x,y])=>[i%2?1-x:x,y]));
+ const W6=p=>wp[p].map(([x,y])=>[x*g.W,y*g.V]).concat([[g.cx,g.cy]]);
+ const ss=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+ const tauOf=(t,p)=>Math.min(1,Math.max(0,(t-p*.035)/.8));
+ const cr=(a,b,c,d,u)=>.5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u*u*u);
+ const sp=(w,th)=>{const n=w.length-1;if(th<0){const k=-th*1.6;return[w[0][0]+(w[0][0]-w[1][0])*k,w[0][1]+(w[0][1]-w[1][1])*k]}const s=Math.min(th,1)*n,i=Math.min(n-1,Math.floor(s)),u=s-i,a=w[Math.max(0,i-1)],b=w[i],c=w[i+1],d=w[Math.min(n,i+2)];return[cr(a[0],b[0],c[0],d[0],u),cr(a[1],b[1],c[1],d[1],u)]};
+ const pt=(th,p,t,w)=>{const q=sp(w,th),e=Math.pow(Math.max(0,1-Math.max(th,0)),.6),ph=p*1.7+t*9;return[q[0]+Math.sin(th*13+ph)*g.W*.02*e,q[1]+Math.sin(th*11+ph*1.3)*g.V*.035*e]};
+ const render=()=>{const t=o.t,B=Array.from({length:P},(_,p)=>{const w=W6(p),u=tauOf(t,p),h=-.15+1.3*(1.35*u-.35*u*u),L=.5*ss(u/.25)+.02;return Array.from({length:N+1},(_,i)=>pt(h-L*(1-i/N),p,t,w))});
+  cs.forEach((_,k)=>{const p=par[k],E=ss((tauOf(t,p)-.5)/.5);cp[k].setAttribute('d',f(B[p],tg[k],E));cp[k].style.strokeWidth=14-11.5*E});
+  gl.forEach(q=>q.setAttribute('fill-opacity',ss((t-.9)/.1)))};
+ render();
+ const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+ tl.to(o,{t:1,duration:4.4,ease:'none',onUpdate:render},.1).to(cp,{autoAlpha:0,duration:.6,ease:'none'},4.55)
+  .from('header',{y:-70,autoAlpha:0,duration:.8},4.6).from('.box',{y:-40,autoAlpha:0,duration:.9},4.7).from('.btns>*',{y:20,autoAlpha:0,stagger:.1},5);
+ gsap.fromTo('.bg',{scale:1.12},{scale:1,duration:7,ease:'none'});
+ const fit=()=>{g=geo();svg.setAttribute('viewBox','0 0 '+g.W+' '+g.HH);gl.forEach(q=>q.setAttribute('transform',tf()))};
+ addEventListener('resize',fit);
+ return()=>{removeEventListener('resize',fit);hero.classList.remove('fx');svg.innerHTML=''};
+});
+mm.add("(min-width:800px) and (prefers-reduced-motion: no-preference)",()=>{
+ const s=document.getElementById('beneficios');s.classList.add('seq');
+ const v=gsap.utils.toArray('.v'),t=gsap.utils.toArray('.t');
+ gsap.set(v.slice(1),{yPercent:100});gsap.set(t,{autoAlpha:0});
+ const tl=gsap.timeline({scrollTrigger:{trigger:'.pin',start:'top top',end:'+=850%',scrub:1,pin:true}});
+tl.to({},{duration:1.5})
+ .to('.intro',{yPercent:-150,autoAlpha:0,duration:1})
+ .to('.vids',{clipPath:'inset(16% 25% 16% 25% round 18px)',duration:1},'<.4')
+ .to('.pin',{backgroundColor:'#b9cca6',duration:1},'<');
+ t.forEach((e,i)=>{
+  if(i){tl.addLabel('s'+i).to(v[i-1],{yPercent:-100,duration:1},'s'+i).to(v[i],{yPercent:0,duration:1},'s'+i).to(t[i-1],{autoAlpha:0,y:-40,duration:.5},'s'+i)}
+  tl.fromTo(e,{autoAlpha:0,y:60},{autoAlpha:1,y:0,duration:.8},i?'s'+i+'+=.4':'>').to({},{duration:.8});
+ });
+ return()=>s.classList.remove('seq');
+});
+document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
+ const el=document.querySelector(a.hash);if(!el)return;
+ ScrollTrigger.create({trigger:el,start:'top 40%',end:'bottom 40%',onToggle:x=>{a.classList.toggle('on',x.isActive);x.isActive?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')}});
+});
+const tr=document.querySelector('.track'),dots=[...document.querySelectorAll('.dots button')];
+dots.forEach((d,i)=>d.onclick=()=>{gsap.to(tr,{xPercent:-100*i,duration:.6,ease:'power2.out'});dots.forEach((x,j)=>x.setAttribute('aria-current',j==i))});
+document.querySelectorAll('.vid').forEach(b=>b.onclick=()=>{const id=b.dataset.yt;if(id)b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1" allow="autoplay;fullscreen" title="O que a AHCCH já fez"></iframe>'});
+</script>
+</body>
+</html>
